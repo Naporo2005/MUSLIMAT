@@ -1,6 +1,6 @@
 /*!
  * loader.js - page loader for Yomyom catalog shops
- * Add right after <body>:  <script src="loader.js" data-name="Muslimat"></script>
+ * Add right after the body tag a script tag with src="loader.js" and data-name="Muslimat"
  * Then call PageLoader.hide() when products are rendered,
  * and PageLoader.error() if loading fails.
  */
