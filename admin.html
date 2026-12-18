@@ -149,6 +149,14 @@
     }
     .edit-btn{ background:var(--sand); color:var(--deep-green); }
     .delete-btn{ background:#b04747; color:#fff; }
+    .photo-btn{ background:var(--gold-soft); color:var(--deep-green); }
+    #toast{
+      position:fixed; left:50%; bottom:24px; transform:translateX(-50%);
+      background:var(--deep-green); color:var(--ivory);
+      padding:11px 20px; border-radius:999px; font-size:0.85rem; font-weight:600;
+      box-shadow:0 4px 16px rgba(14,46,34,0.4); z-index:50; display:none; max-width:90vw; text-align:center;
+    }
+    #toast.error{ background:#b04747; }
 
     #status-msg{ font-size:0.85rem; margin-top:10px; }
     #status-msg.success{ color:#2a7a4a; }
@@ -233,6 +241,9 @@
     </section>
 
   </main>
+
+  <input type="file" id="swap-image" accept="image/*" style="display:none" onchange="swapPhoto(this)">
+  <div id="toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -392,6 +403,7 @@
             <div class="p-card-price">GHS ${Number(p.price).toFixed(2)}</div>
             <div class="p-card-actions">
               <button class="edit-btn" onclick="editProduct('${p.id}')">Edit</button>
+              <button class="photo-btn" onclick="changePhoto('${p.id}')">Photo</button>
               <button class="delete-btn" onclick="deleteProduct('${p.id}', '${p.image_url || ''}')">Delete</button>
             </div>
           </div>
@@ -441,6 +453,62 @@
       const { error } = await sb.from('products').delete().eq('id', id);
       if (error){ alert("Couldn't delete product: " + error.message); return; }
       loadProducts();
+    }
+
+    // ---- Swap a product's photo (name, price and category stay exactly the same) ----
+    let swapProductId = null;
+
+    function showToast(msg, isError){
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = isError ? 'error' : '';
+      t.style.display = 'block';
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { t.style.display = 'none'; }, 4000);
+    }
+
+    function changePhoto(id){
+      swapProductId = id;
+      const input = document.getElementById('swap-image');
+      input.value = '';
+      input.click();
+    }
+
+    async function swapPhoto(input){
+      const picked = input.files[0];
+      const id = swapProductId;
+      swapProductId = null;
+      if (!picked || !id) return;
+      const product = allProducts.find(p => p.id === id);
+      if (!product) return;
+
+      showToast("Uploading new photo...");
+      try {
+        const file = await compressImage(picked);
+        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+        const newPath = `${Date.now()}-${id}.${ext}`;
+        const { error: upErr } = await sb.storage.from('product-images').upload(newPath, file);
+        if (upErr) throw upErr;
+        const newUrl = sb.storage.from('product-images').getPublicUrl(newPath).data.publicUrl;
+
+        // Only the image changes. Name, price and category are not touched.
+        const { error: dbErr } = await sb.from('products').update({ image_url: newUrl }).eq('id', id);
+        if (dbErr){
+          await sb.storage.from('product-images').remove([newPath]);
+          throw dbErr;
+        }
+
+        // Remove the old photo so it doesn't waste space
+        if (product.image_url && product.image_url.includes('/product-images/')){
+          const oldPath = decodeURIComponent(product.image_url.split('/product-images/')[1]);
+          await sb.storage.from('product-images').remove([oldPath]);
+        }
+
+        showToast("Photo changed.");
+        loadProducts();
+      } catch (e){
+        showToast("Couldn't change photo: " + (e.message || e), true);
+      }
     }
 
     // ---- Image compression: max 800px on the longest side, JPEG quality 0.8 ----
