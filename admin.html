@@ -17,751 +17,7 @@
       --gold-soft:#DFC373;
       --charcoal:#241F1C;
     }
-    *{ box-sizing:border-box; margin:0; <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muslimat Perfumes &amp; Cosmetics</title>
-
-<!-- SEO -->
-<meta name="description" content="Muslimat Perfumes & Cosmetics — luxury fragrances, body sprays, lotions, skincare and makeup. Shop modest beauty essentials in Tamale, Ghana, and order instantly via WhatsApp.">
-<meta name="keywords" content="Muslimat, perfumes Ghana, cosmetics Tamale, luxury fragrances, body spray, body lotion, skincare, makeup, modest beauty, Tamale Ghana shopping">
-
-<!-- Open Graph (how the link looks when shared on WhatsApp, Facebook, etc.) -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Muslimat Perfumes & Cosmetics">
-<meta property="og:title" content="Muslimat Perfumes & Cosmetics">
-<meta property="og:description" content="Luxury fragrances, body sprays, lotions, skincare and makeup — modest beauty essentials in Tamale, Ghana. Order instantly via WhatsApp.">
-<meta property="og:image" content="https://muslimat-skincare-products.netlify.app/muslimat-og-image.png">
-<meta property="og:url" content="https://muslimat-skincare-products.netlify.app">
-
-<!-- Twitter Card (falls back to Open Graph tags above if omitted, but explicit is safer) -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Muslimat Perfumes & Cosmetics">
-<meta name="twitter:description" content="Luxury fragrances, body sprays, lotions, skincare and makeup — modest beauty essentials in Tamale, Ghana.">
-<meta name="twitter:image" content="https://muslimat-skincare-products.netlify.app/muslimat-og-image.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --deep-green:#0E2E22;
-    --deep-green-light:#154A36;
-    --ivory:#FAF6EE;
-    --sand:#F1E7D2;
-    --gold:#C9A227;
-    --gold-soft:#DFC373;
-    --charcoal:#241F1C;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  body{
-    background:var(--ivory);
-    color:var(--charcoal);
-    font-family:'Inter',sans-serif;
-    padding-bottom:100px;
-  }
-  header{
-    background:var(--deep-green);
-    color:var(--ivory);
-    padding:34px 20px 26px;
-    text-align:center;
-    position:relative;
-    overflow:hidden;
-  }
-  header::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:
-      radial-gradient(circle at 90% -10%, rgba(201,162,39,0.18), transparent 55%),
-      radial-gradient(circle at 5% 110%, rgba(201,162,39,0.12), transparent 50%);
-    pointer-events:none;
-  }
-  header .crest{
-    font-size:1.4rem;
-    color:var(--gold);
-    margin-bottom:4px;
-    letter-spacing:0.2em;
-  }
-  header h1{
-    font-family:'Fraunces',serif;
-    font-weight:700;
-    font-size:2.1rem;
-    letter-spacing:0.03em;
-    position:relative;
-  }
-  header h2{
-    font-family:'Fraunces',serif;
-    font-weight:500;
-    font-style:italic;
-    font-size:1rem;
-    color:var(--gold-soft);
-    margin-top:2px;
-    letter-spacing:0.02em;
-  }
-  header .divider{
-    width:70px;
-    height:1px;
-    background:var(--gold);
-    opacity:0.6;
-    margin:12px auto;
-  }
-  header p{
-    font-size:0.72rem;
-    color:var(--sand);
-    letter-spacing:0.12em;
-    text-transform:uppercase;
-  }
-  .categories{
-    display:flex;
-    gap:10px;
-    overflow-x:auto;
-    padding:16px 20px;
-    background:var(--ivory);
-    position:sticky;
-    top:0;
-    z-index:10;
-    border-bottom:1px solid rgba(14,46,34,0.12);
-  }
-  .categories::-webkit-scrollbar{display:none;}
-  .cat-btn{
-    flex-shrink:0;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    padding:5px 16px 5px 5px;
-    border-radius:999px;
-    border:1.5px solid var(--deep-green);
-    background:#fff;
-    color:var(--deep-green);
-    font-family:'Inter',sans-serif;
-    font-size:0.82rem;
-    font-weight:600;
-    cursor:pointer;
-    transition:all 0.2s ease;
-  }
-  .cat-icon{
-    width:26px;
-    height:26px;
-    border-radius:50%;
-    background:var(--deep-green);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-shrink:0;
-    transition:all 0.2s ease;
-  }
-  .cat-icon svg{ width:15px; height:15px; stroke:var(--gold); fill:none; stroke-width:1.6; }
-  .cat-btn.active, .cat-btn:hover{
-    background:var(--deep-green);
-    color:var(--ivory);
-  }
-  .cat-btn.active .cat-icon, .cat-btn:hover .cat-icon{
-    background:var(--gold);
-  }
-  .cat-btn.active .cat-icon svg, .cat-btn:hover .cat-icon svg{
-    stroke:var(--deep-green);
-  }
-  #grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(160px, 1fr));
-    gap:16px;
-    padding:20px;
-  }
-  .card{
-    background:#fff;
-    border-radius:14px;
-    overflow:hidden;
-    box-shadow:0 2px 10px rgba(14,46,34,0.10);
-    display:flex;
-    flex-direction:column;
-    transition:transform 0.2s ease;
-    border:1px solid rgba(201,162,39,0.15);
-    animation:cardIn 0.35s ease both;
-  }
-  @keyframes cardIn{
-    from{ opacity:0; transform:translateY(8px); }
-    to{ opacity:1; transform:translateY(0); }
-  }
-  .card:hover{ transform:translateY(-3px); }
-  .card-img{
-    width:100%;
-    aspect-ratio:1/1;
-    background:var(--sand) url('') center/cover no-repeat;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:var(--deep-green);
-    font-size:0.75rem;
-  }
-  .card-img img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .card-body{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:6px; flex:1;}
-  .card-name{ font-family:'Fraunces',serif; font-weight:600; font-size:1rem; line-height:1.2; color:var(--deep-green);}
-  .card-cat{ font-size:0.7rem; color:#8a7f6a; text-transform:uppercase; letter-spacing:0.05em;}
-  .card-price{ font-family:'Fraunces',serif; font-weight:600; color:var(--gold); font-size:1.05rem; margin-top:auto;}
-  .add-btn{
-    margin-top:8px;
-    background:var(--deep-green);
-    color:var(--ivory);
-    border:none;
-    padding:9px;
-    border-radius:8px;
-    font-size:0.85rem;
-    font-weight:600;
-    cursor:pointer;
-  }
-  .add-btn:active{ transform:scale(0.97); }
-  .add-btn.added{ background:var(--gold); color:var(--charcoal); }
-  #empty-msg{
-    text-align:center;
-    padding:60px 20px;
-    color:#8a7f6a;
-    font-size:0.95rem;
-  }
-
-  /* ---------- Loading skeleton (shown until Supabase data arrives) ---------- */
-  .skeleton-card{
-    background:#fff;
-    border-radius:14px;
-    overflow:hidden;
-    border:1px solid rgba(201,162,39,0.15);
-    display:flex;
-    flex-direction:column;
-  }
-  .skeleton-img{
-    width:100%;
-    aspect-ratio:1/1;
-    background:linear-gradient(90deg, var(--sand) 25%, #f7efdc 37%, var(--sand) 63%);
-    background-size:400px 100%;
-    animation:shimmer 1.4s ease infinite;
-  }
-  .skeleton-body{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:8px; }
-  .skeleton-line{
-    height:12px;
-    border-radius:6px;
-    background:linear-gradient(90deg, var(--sand) 25%, #f7efdc 37%, var(--sand) 63%);
-    background-size:400px 100%;
-    animation:shimmer 1.4s ease infinite;
-  }
-  .skeleton-line.w-60{ width:60%; }
-  .skeleton-line.w-40{ width:40%; height:16px; margin-top:4px; }
-  @keyframes shimmer{
-    0%{ background-position:-300px 0; }
-    100%{ background-position:300px 0; }
-  }
-  #loading-note{
-    text-align:center;
-    padding:0 20px 4px;
-    font-size:0.8rem;
-    color:#8a7f6a;
-    font-style:italic;
-  }
-
-  /* ---------- Contact buttons (WhatsApp + Call) ---------- */
-  #contact-fab-wrap{
-    position:fixed;
-    left:18px;
-    bottom:22px;
-    z-index:19;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-    transition:opacity 0.25s ease;
-  }
-  .contact-fab{
-    width:52px;
-    height:52px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    box-shadow:0 4px 14px rgba(14,46,34,0.35);
-    text-decoration:none;
-    transition:transform 0.15s ease;
-  }
-  .contact-fab:active{ transform:scale(0.93); }
-  .contact-fab svg{ width:24px; height:24px; }
-  .contact-fab.whatsapp{ background:#25D366; }
-  .contact-fab.whatsapp svg{ fill:#fff; stroke:none; }
-  .contact-fab.call{ background:var(--deep-green); }
-  .contact-fab.call svg{ fill:none; stroke:var(--gold); stroke-width:2; }
-
-  /* Floating cart button */
-  #cart-fab{
-    position:fixed;
-    bottom:90px;
-    right:22px;
-    background:var(--deep-green);
-    color:var(--gold);
-    width:60px;
-    height:60px;
-    border-radius:50%;
-    border:none;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:1.4rem;
-    box-shadow:0 4px 16px rgba(14,46,34,0.4);
-    cursor:pointer;
-    z-index:20;
-  }
-  #cart-count{
-    position:absolute;
-    top:-4px;
-    right:-4px;
-    background:var(--gold);
-    color:var(--deep-green);
-    font-size:0.7rem;
-    font-weight:700;
-    width:22px;
-    height:22px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-  /* Cart drawer */
-  #overlay{
-    position:fixed; inset:0;
-    background:rgba(0,0,0,0.45);
-    opacity:0; pointer-events:none;
-    transition:opacity 0.25s ease;
-    z-index:30;
-  }
-  #overlay.open{ opacity:1; pointer-events:all; }
-  #drawer{
-    position:fixed;
-    top:0; right:0;
-    width:min(360px, 88vw);
-    height:100%;
-    background:var(--ivory);
-    box-shadow:-6px 0 24px rgba(0,0,0,0.15);
-    transform:translateX(100%);
-    transition:transform 0.3s ease;
-    z-index:31;
-    display:flex;
-    flex-direction:column;
-  }
-  #drawer.open{ transform:translateX(0); }
-  .drawer-header{
-    padding:20px;
-    background:var(--deep-green);
-    color:var(--ivory);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-  }
-  .drawer-header h2{ font-family:'Fraunces',serif; font-size:1.3rem; font-weight:600;}
-  #close-drawer{ background:none; border:none; color:var(--gold); font-size:1.3rem; cursor:pointer;}
-  #cart-items{ flex:1; overflow-y:auto; padding:16px 20px;}
-  .cart-row{
-    display:flex;
-    gap:10px;
-    align-items:center;
-    padding:10px 0;
-    border-bottom:1px solid rgba(14,46,34,0.12);
-  }
-  .cart-row img{ width:48px; height:48px; border-radius:8px; object-fit:cover; background:var(--sand);}
-  .cart-row-info{ flex:1; }
-  .cart-row-name{ font-size:0.88rem; font-weight:600; color:var(--deep-green);}
-  .cart-row-price{ font-size:0.78rem; color:var(--gold); font-weight:600;}
-  .qty-controls{ display:flex; align-items:center; gap:8px;}
-  .qty-controls button{
-    width:24px; height:24px; border-radius:50%; border:1px solid var(--deep-green);
-    background:#fff; color:var(--deep-green); font-size:0.9rem; cursor:pointer;
-  }
-  .remove-btn{ background:none; border:none; color:#b04747; font-size:0.75rem; cursor:pointer; margin-left:8px;}
-  .drawer-footer{ padding:18px 20px; border-top:1px solid rgba(14,46,34,0.12);}
-  .total-row{ display:flex; justify-content:space-between; font-family:'Fraunces',serif; font-size:1.1rem; font-weight:600; margin-bottom:14px; color:var(--deep-green);}
-  #checkout-btn{
-    width:100%;
-    background:#25D366;
-    color:#fff;
-    border:none;
-    padding:13px;
-    border-radius:10px;
-    font-size:0.95rem;
-    font-weight:700;
-    cursor:pointer;
-  }
-  #checkout-btn:disabled{ background:#aaa; cursor:not-allowed; }
-  #empty-cart{ text-align:center; color:#8a7f6a; padding:40px 0; font-size:0.9rem;}
-
-  /* ---------- Announcement pop-up (only appears when the admin has written one) ---------- */
-  #ann-overlay{
-    position:fixed; inset:0;
-    background:rgba(14,46,34,0.6);
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    z-index:50;
-  }
-  #ann-overlay.open{ display:flex; animation:annFade 0.25s ease both; }
-  @keyframes annFade{ from{ opacity:0; } to{ opacity:1; } }
-  #ann-box{
-    position:relative;
-    width:min(380px, 100%);
-    background:var(--ivory);
-    border-radius:16px;
-    border:1px solid var(--gold);
-    box-shadow:0 12px 40px rgba(0,0,0,0.35);
-    padding:30px 24px 24px;
-    text-align:center;
-    max-height:85vh;
-    overflow-y:auto;
-    animation:annPop 0.3s ease both;
-  }
-  @keyframes annPop{ from{ transform:translateY(14px) scale(0.97); opacity:0; } to{ transform:none; opacity:1; } }
-  #ann-box .ann-crest{ color:var(--gold); font-size:1.4rem; letter-spacing:0.2em; }
-  #ann-box h3{ font-family:'Fraunces',serif; font-weight:700; font-size:1.3rem; color:var(--deep-green); margin-top:2px; }
-  #ann-box .ann-divider{ width:60px; height:1px; background:var(--gold); opacity:0.6; margin:12px auto 14px; }
-  #ann-text{ white-space:pre-wrap; word-break:break-word; font-size:0.95rem; line-height:1.5; color:var(--charcoal); }
-  #ann-close{
-    margin-top:20px;
-    background:var(--deep-green);
-    color:var(--ivory);
-    border:none;
-    padding:11px 28px;
-    border-radius:999px;
-    font-size:0.9rem;
-    font-weight:600;
-    cursor:pointer;
-  }
-  #ann-x{
-    position:absolute; top:10px; right:12px;
-    background:none; border:none;
-    color:var(--deep-green);
-    font-size:1.1rem;
-    cursor:pointer;
-  }
-</style>
-</head>
-<body>
-
-<header>
-  <div class="crest">۞</div>
-  <h1>Muslimat</h1>
-  <h2>Perfumes &amp; Cosmetics</h2>
-  <div class="divider"></div>
-  <p>Beauty <a style="text-decoration:none; cursor:none; color:var(--sand);" href="admin.html">·</a> Modesty · Confidence</p>
-</header>
-
-<nav class="categories" id="categories"></nav>
-
-<div id="loading-note" style="display:none;">Loading products…</div>
-<div id="grid">
-  <!-- Skeleton placeholders shown immediately, before any Supabase data arrives -->
-  <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w-60"></div><div class="skeleton-line w-40"></div></div></div>
-  <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w-60"></div><div class="skeleton-line w-40"></div></div></div>
-  <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w-60"></div><div class="skeleton-line w-40"></div></div></div>
-  <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w-60"></div><div class="skeleton-line w-40"></div></div></div>
-</div>
-<div id="empty-msg" style="display:none;">No products yet — check back soon.</div>
-
-<div id="contact-fab-wrap">
-  <a id="contact-whatsapp" class="contact-fab whatsapp" href="#" target="_blank" aria-label="Chat on WhatsApp">
-    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.36 2 11.76c0 2.06.62 3.97 1.68 5.56L2 22l4.86-1.62A10.1 10.1 0 0012 21.5c5.52 0 10-4.36 10-9.76S17.52 2 12 2zm0 17.7c-1.6 0-3.09-.44-4.35-1.2l-.31-.18-3.15 1.05.99-3.16-.2-.32a7.86 7.86 0 01-1.28-4.33C3.7 7.4 7.4 4 12 4s8.3 3.4 8.3 7.56-3.7 7.56-8.3 7.56zm4.53-5.67c-.25-.13-1.47-.72-1.7-.8-.23-.08-.4-.13-.56.13-.17.25-.65.8-.8.97-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.24a7.58 7.58 0 01-1.4-1.73c-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.41 1.02 2.58.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.19.21-.58.21-1.08.15-1.19-.06-.11-.23-.17-.48-.3z"/></svg>
-  </a>
-  <a id="contact-call" class="contact-fab call" href="tel:" aria-label="Call us">
-    <svg viewBox="0 0 24 24"><path d="M4 5c0-1.1.9-2 2-2h2.2c.5 0 .96.34 1.09.83l1 3.6c.11.4-.02.83-.34 1.1l-1.6 1.36a13.9 13.9 0 006.16 6.16l1.36-1.6c.27-.32.7-.45 1.1-.34l3.6 1c.5.13.83.6.83 1.09V19c0 1.1-.9 2-2 2h-1C9.6 21 3 14.4 3 6V5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </a>
-</div>
-
-<button id="cart-fab" onclick="openDrawer()">
-  🛍️
-  <span id="cart-count">0</span>
-</button>
-
-<div id="overlay" onclick="closeDrawer()"></div>
-<div id="drawer">
-  <div class="drawer-header">
-    <h2>Your List</h2>
-    <button id="close-drawer" onclick="closeDrawer()">✕</button>
-  </div>
-  <div id="cart-items"></div>
-  <div class="drawer-footer">
-    <div class="total-row">
-      <span>Total</span>
-      <span id="cart-total">GHS 0.00</span>
-    </div>
-    <button id="checkout-btn" onclick="checkoutWhatsApp()">Order via WhatsApp</button>
-  </div>
-</div>
-
-<div id="ann-overlay" onclick="if(event.target===this) closeAnnouncement()">
-  <div id="ann-box" role="dialog" aria-modal="true" aria-labelledby="ann-title">
-    <button id="ann-x" onclick="closeAnnouncement()" aria-label="Close">✕</button>
-    <div class="ann-crest">۞</div>
-    <h3 id="ann-title">Announcement</h3>
-    <div class="ann-divider"></div>
-    <div id="ann-text"></div>
-    <button id="ann-close" onclick="closeAnnouncement()">Got it</button>
-  </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const SUPABASE_URL = "https://dnpiidmpsrlsunedykws.supabase.co";
-  const SUPABASE_KEY = "sb_publishable__u7IojxuZGSPgl7K7a7Vug_rxIlUIn9";
-  const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-  let allProducts = [];
-  let activeCategory = "All";
-  let whatsappNumber = "";
-  let cart = JSON.parse(localStorage.getItem('glowmarket_cart') || '[]');
-  let hasLoaded = false;
-
-  // ---- Category icon set (line-style, matches flyer badges) ----
-  const ICONS = {
-    all: `<svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>`,
-    perfume: `<svg viewBox="0 0 24 24"><path d="M9 2h6M10 2v3h4V2M8 8h8l1 2v11a1 1 0 01-1 1H8a1 1 0 01-1-1V10z"/><path d="M9 5l-1 3M15 5l1 3"/></svg>`,
-    spray: `<svg viewBox="0 0 24 24"><path d="M10 3h3v3h-3zM9 6h5l1 2v12a1 1 0 01-1 1H9a1 1 0 01-1-1V8z"/><path d="M3 8l2-1M3 11l2-.5M3 14l2 .5"/></svg>`,
-    lotion: `<svg viewBox="0 0 24 24"><rect x="8" y="6" width="8" height="14" rx="2"/><path d="M10 6V4a2 2 0 012-2 2 2 0 012 2v2"/><path d="M8 11h8"/></svg>`,
-    skincare: `<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M7 13a5 5 0 0110 0"/><rect x="9" y="4" width="6" height="3" rx="1"/></svg>`,
-    makeup: `<svg viewBox="0 0 24 24"><path d="M9 21l-2-9a3 3 0 013-3.5L15 6l1.5 1.5-2.5 5A3 3 0 0111 15z"/><path d="M15 6l3-3 2 2-3 3"/></svg>`,
-    bag: `<svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>`,
-    default: `<svg viewBox="0 0 24 24"><path d="M12 2l1.8 5.6L19 9l-5.2 1.4L12 16l-1.8-5.6L5 9l5.2-1.4z"/></svg>`
-  };
-
-  function getCategoryIcon(cat){
-    const c = String(cat).toLowerCase();
-    if(c === 'all') return ICONS.all;
-    if(c.includes('perfume') || c.includes('fragrance') || c.includes('oud')) return ICONS.perfume;
-    if(c.includes('spray') || c.includes('mist')) return ICONS.spray;
-    if(c.includes('lotion') || c.includes('body')) return ICONS.lotion;
-    if(c.includes('skin') || c.includes('cream') || c.includes('serum') || c.includes('face')) return ICONS.skincare;
-    if(c.includes('makeup') || c.includes('cosmetic') || c.includes('lip') || c.includes('powder')) return ICONS.makeup;
-    if(c.includes('accessor') || c.includes('bag') || c.includes('brush')) return ICONS.bag;
-    return ICONS.default;
-  }
-
-  // ---- Contact button numbers ----
-  // TODO: replace these with your real numbers.
-  // WhatsApp number: digits only, country code, no + or spaces (e.g. "233551234567")
-  const CONTACT_WHATSAPP_NUMBER = "233534823154";
-  // Call number: however you'd normally dial it (e.g. "+233551234567")
-  const CONTACT_CALL_NUMBER = "+233534823154";
-
-  // ---- Smart transparency for the contact buttons ----
-  // Full opacity when floating over empty space; fades out when it would
-  // otherwise sit on top of a product card, the header, or other content.
-  let contactFabTicking = false;
-  function updateContactFabOpacity(){
-    const wrap = document.getElementById('contact-fab-wrap');
-    if(!wrap) return;
-    const rect = wrap.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const stack = document.elementsFromPoint(cx, cy);
-    const isBlocking = stack.some(el =>
-      el.closest && el !== wrap && !wrap.contains(el) &&
-      (el.closest('.card') || el.closest('header') || el.closest('.categories') || el.closest('#drawer.open'))
-    );
-    wrap.style.opacity = isBlocking ? '0.35' : '1';
-  }
-  function onContactFabScroll(){
-    if(contactFabTicking) return;
-    contactFabTicking = true;
-    requestAnimationFrame(() => {
-      updateContactFabOpacity();
-      contactFabTicking = false;
-    });
-  }
-  window.addEventListener('scroll', onContactFabScroll, { passive: true });
-  window.addEventListener('resize', onContactFabScroll);
-
-  function saveCart(){
-    localStorage.setItem('glowmarket_cart', JSON.stringify(cart));
-    renderCart();
-  }
-
-  // ---- Announcement pop-up: shows only if the admin has written one ----
-  let currentAnnouncement = "";
-  async function loadAnnouncement(){
-    try{
-      const { data } = await sb.from('store_settings').select('announcement').eq('id', 1).single();
-      const text = data && data.announcement ? String(data.announcement).trim() : "";
-      if(!text) return;
-      try{ if(sessionStorage.getItem('muslimat_ann_seen') === text) return; }catch(e){}
-      currentAnnouncement = text;
-      document.getElementById('ann-text').textContent = text;
-      document.getElementById('ann-overlay').classList.add('open');
-    }catch(e){}
-  }
-  function closeAnnouncement(){
-    document.getElementById('ann-overlay').classList.remove('open');
-    try{ sessionStorage.setItem('muslimat_ann_seen', currentAnnouncement); }catch(e){}
-  }
-
-  async function init(){
-    loadAnnouncement();
-    document.getElementById('loading-note').style.display = 'block';
-
-    const { data: products, error } = await sb.from('products').select('*').order('created_at', { ascending: false });
-    if(!error) allProducts = products || [];
-
-    const { data: settings } = await sb.from('store_settings').select('whatsapp_number').eq('id', 1).single();
-    if(settings) whatsappNumber = settings.whatsapp_number || "";
-
-    hasLoaded = true;
-    document.getElementById('loading-note').style.display = 'none';
-
-    document.getElementById('contact-whatsapp').href = `https://wa.me/${CONTACT_WHATSAPP_NUMBER}`;
-    document.getElementById('contact-call').href = `tel:${CONTACT_CALL_NUMBER}`;
-
-    renderCategories();
-    renderGrid();
-    renderCart();
-    updateContactFabOpacity();
-  }
-
-  function renderCategories(){
-    const cats = ["All", ...new Set(allProducts.map(p => p.category))];
-    const wrap = document.getElementById('categories');
-    wrap.innerHTML = "";
-    cats.forEach(cat => {
-      const btn = document.createElement('button');
-      btn.className = 'cat-btn' + (cat === activeCategory ? ' active' : '');
-      btn.innerHTML = `<span class="cat-icon">${getCategoryIcon(cat)}</span><span>${cat}</span>`;
-      btn.onclick = () => { activeCategory = cat; renderCategories(); renderGrid(); updateContactFabOpacity(); };
-      wrap.appendChild(btn);
-    });
-  }
-
-  function renderGrid(){
-    const grid = document.getElementById('grid');
-    const emptyMsg = document.getElementById('empty-msg');
-
-    // Still waiting on Supabase — keep the skeleton placeholders as-is.
-    if(!hasLoaded) return;
-
-    const filtered = activeCategory === "All" ? allProducts : allProducts.filter(p => p.category === activeCategory);
-
-    if(filtered.length === 0){
-      grid.innerHTML = "";
-      emptyMsg.style.display = "block";
-      return;
-    }
-    emptyMsg.style.display = "none";
-
-    grid.innerHTML = filtered.map(p => `
-      <div class="card">
-        <div class="card-img">
-          ${p.image_url ? `<img src="${p.image_url}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async">` : 'No image'}
-        </div>
-        <div class="card-body">
-          <div class="card-name">${escapeHtml(p.name)}</div>
-          <div class="card-cat">${escapeHtml(p.category)}</div>
-          <div class="card-price">GHS ${Number(p.price).toFixed(2)}</div>
-          <button class="add-btn" data-id="${p.id}" onclick="addToCart('${p.id}', this)">Add to List</button>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function escapeHtml(str){
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-  }
-
-  function addToCart(id, btnEl){
-    const product = allProducts.find(p => p.id === id);
-    if(!product) return;
-    const existing = cart.find(c => c.id === id);
-    if(existing){ existing.qty += 1; }
-    else { cart.push({ id: product.id, name: product.name, price: product.price, image_url: product.image_url, qty: 1 }); }
-    saveCart();
-
-    if(btnEl){
-      btnEl.textContent = "Added ✓";
-      btnEl.classList.add('added');
-      setTimeout(() => { btnEl.textContent = "Add to List"; btnEl.classList.remove('added'); }, 900);
-    }
-  }
-
-  function changeQty(id, delta){
-    const item = cart.find(c => c.id === id);
-    if(!item) return;
-    item.qty += delta;
-    if(item.qty <= 0) cart = cart.filter(c => c.id !== id);
-    saveCart();
-  }
-
-  function removeItem(id){
-    cart = cart.filter(c => c.id !== id);
-    saveCart();
-  }
-
-  function renderCart(){
-    const wrap = document.getElementById('cart-items');
-    const countEl = document.getElementById('cart-count');
-    const totalEl = document.getElementById('cart-total');
-    const checkoutBtn = document.getElementById('checkout-btn');
-
-    const totalCount = cart.reduce((sum, c) => sum + c.qty, 0);
-    countEl.textContent = totalCount;
-
-    if(cart.length === 0){
-      wrap.innerHTML = `<div id="empty-cart">Your list is empty. Add some products to get started.</div>`;
-      totalEl.textContent = "GHS 0.00";
-      checkoutBtn.disabled = true;
-      return;
-    }
-    checkoutBtn.disabled = false;
-
-    wrap.innerHTML = cart.map(c => `
-      <div class="cart-row">
-        <img src="${c.image_url || ''}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async">
-        <div class="cart-row-info">
-          <div class="cart-row-name">${escapeHtml(c.name)}</div>
-          <div class="cart-row-price">GHS ${Number(c.price).toFixed(2)}</div>
-        </div>
-        <div class="qty-controls">
-          <button onclick="changeQty('${c.id}', -1)">−</button>
-          <span>${c.qty}</span>
-          <button onclick="changeQty('${c.id}', 1)">+</button>
-        </div>
-        <button class="remove-btn" onclick="removeItem('${c.id}')">Remove</button>
-      </div>
-    `).join('');
-
-    const total = cart.reduce((sum, c) => sum + c.qty * Number(c.price), 0);
-    totalEl.textContent = `GHS ${total.toFixed(2)}`;
-  }
-
-  function openDrawer(){
-    document.getElementById('drawer').classList.add('open');
-    document.getElementById('overlay').classList.add('open');
-  }
-  function closeDrawer(){
-    document.getElementById('drawer').classList.remove('open');
-    document.getElementById('overlay').classList.remove('open');
-  }
-
-  function checkoutWhatsApp(){
-    if(cart.length === 0) return;
-    if(!whatsappNumber){
-      alert("Store WhatsApp number isn't set up yet. Please contact the shop directly.");
-      return;
-    }
-    let msg = "Hello! I'd like to order the following:\n\n";
-    cart.forEach((c, i) => {
-      msg += `${i+1}. ${c.name} — GHS ${Number(c.price).toFixed(2)} x${c.qty}\n`;
-    });
-    const total = cart.reduce((sum, c) => sum + c.qty * Number(c.price), 0);
-    msg += `\nTotal: GHS ${total.toFixed(2)}`;
-
-    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
-    window.open(url, '_blank');
-  }
-
-  init();
-</script>
-</body>
-</html>; }
+    *{ box-sizing:border-box; margin:0; padding:0; }
     body{ background:var(--ivory); color:var(--charcoal); font-family:'Inter',sans-serif; }
 
     header{
@@ -933,6 +189,20 @@
     </section>
 
     <section>
+      <h2>Announcement Pop-up</h2>
+      <p style="font-size:0.85rem; color:#8a7f6a; margin-bottom:12px;">
+        Customers see this message in a pop-up when they open the shop. Leave it empty, or press Clear, and no pop-up appears.
+      </p>
+      <textarea id="announcement-input" rows="4" maxlength="500" placeholder="e.g. Free delivery in Tamale this weekend!"
+        style="width:100%; padding:10px 12px; border:1px solid rgba(14,46,34,0.2); border-radius:8px; font-size:0.88rem; font-family:'Inter',sans-serif; resize:vertical; margin-bottom:12px;"></textarea>
+      <div class="form-row" style="margin-bottom:0;">
+        <button class="btn-primary" onclick="saveAnnouncement()">Save Announcement</button>
+        <button class="btn-primary" style="background:#8a7f6a;" onclick="clearAnnouncement()">Clear</button>
+      </div>
+      <div id="ann-status" style="font-size:0.85rem; margin-top:10px;"></div>
+    </section>
+
+    <section>
       <h2>Add Product</h2>
       <div class="form-row">
         <input type="text" id="new-name" placeholder="Product name">
@@ -945,6 +215,15 @@
         <button class="btn-primary" id="add-btn" onclick="addProduct()">Add Product</button>
       </div>
       <div id="status-msg"></div>
+    </section>
+
+    <section>
+      <h2>Speed Up the Shop</h2>
+      <p style="font-size:0.85rem; color:#8a7f6a; margin-bottom:12px;">
+        New photos are now shrunk automatically when you add a product. Use this button once to shrink the photos that were uploaded before.
+      </p>
+      <button class="btn-primary" id="optimize-btn" onclick="optimizeExistingImages()">Compress Existing Images</button>
+      <div id="optimize-msg" style="font-size:0.85rem; margin-top:10px; color:var(--deep-green);"></div>
     </section>
 
     <section>
@@ -1002,6 +281,22 @@
     async function loadSettings(){
       const { data } = await sb.from('store_settings').select('whatsapp_number').eq('id', 1).single();
       if (data) document.getElementById('whatsapp-input').value = data.whatsapp_number || "";
+      const { data: ann } = await sb.from('store_settings').select('announcement').eq('id', 1).single();
+      document.getElementById('announcement-input').value = (ann && ann.announcement) || "";
+    }
+
+    async function saveAnnouncement(){
+      const text = document.getElementById('announcement-input').value.trim();
+      const { error } = await sb.from('store_settings').update({ announcement: text }).eq('id', 1);
+      const el = document.getElementById('ann-status');
+      el.style.color = error ? '#b04747' : '#2a7a4a';
+      el.textContent = error ? "Couldn't save announcement." : (text ? "Announcement saved. It is now live." : "Announcement is empty, so no pop-up will show.");
+      setTimeout(() => { el.textContent = ''; }, 4000);
+    }
+
+    async function clearAnnouncement(){
+      document.getElementById('announcement-input').value = '';
+      await saveAnnouncement();
     }
 
     async function saveWhatsapp(){
@@ -1034,7 +329,7 @@
       const price = parseFloat(document.getElementById('new-price').value);
       const category = document.getElementById('new-category').value.trim();
       const fileInput = document.getElementById('new-image');
-      const file = fileInput.files[0];
+      let file = fileInput.files[0];
 
       if (!name || isNaN(price) || !category){
         setStatus("Fill in name, price, and category.", false);
@@ -1047,7 +342,8 @@
 
       let image_url = null;
       if (file){
-        const filePath = `${Date.now()}-${file.name.replace(/\s+/g, '_')}`;
+        file = await compressImage(file);
+        const filePath = `${Date.now()}-${file.name.replace(/[^\w.\-]+/g, '_')}`;
         const { error: uploadError } = await sb.storage.from('product-images').upload(filePath, file);
         if (uploadError){
           setStatus("Image upload failed: " + uploadError.message, false);
@@ -1144,6 +440,77 @@
 
       const { error } = await sb.from('products').delete().eq('id', id);
       if (error){ alert("Couldn't delete product: " + error.message); return; }
+      loadProducts();
+    }
+
+    // ---- Image compression: max 800px on the longest side, JPEG quality 0.8 ----
+    async function compressImage(file, maxSize = 800, quality = 0.8){
+      if (!file.type || !file.type.startsWith('image/')) return file;
+      try {
+        const bitmap = await createImageBitmap(file);
+        const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
+        const w = Math.round(bitmap.width * scale);
+        const h = Math.round(bitmap.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(bitmap, 0, 0, w, h);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+        if (!blob || blob.size >= file.size) return file;
+        const baseName = (file.name || 'image').replace(/\.[^.]+$/, '');
+        return new File([blob], baseName + '.jpg', { type: 'image/jpeg' });
+      } catch (e) {
+        return file; // if anything goes wrong, upload the original
+      }
+    }
+
+    // ---- One-time clean up of images uploaded before compression existed ----
+    async function optimizeExistingImages(){
+      const btn = document.getElementById('optimize-btn');
+      const msg = document.getElementById('optimize-msg');
+      btn.disabled = true;
+      let done = 0, skipped = 0, failed = 0, savedBytes = 0;
+      const list = allProducts.filter(p => p.image_url && p.image_url.includes('/product-images/'));
+
+      for (let i = 0; i < list.length; i++){
+        const p = list[i];
+        msg.textContent = `Working on ${i + 1} of ${list.length}...`;
+        try {
+          const res = await fetch(p.image_url);
+          if (!res.ok) throw new Error('download failed');
+          const blob = await res.blob();
+          if (blob.size < 150 * 1024){ skipped++; continue; }
+
+          const original = new File([blob], 'image', { type: blob.type || 'image/jpeg' });
+          const small = await compressImage(original);
+          if (small === original || small.size >= blob.size * 0.8){ skipped++; continue; }
+
+          const newPath = `${Date.now()}-${p.id}.jpg`;
+          const { error: upErr } = await sb.storage.from('product-images').upload(newPath, small);
+          if (upErr) throw upErr;
+          const newUrl = sb.storage.from('product-images').getPublicUrl(newPath).data.publicUrl;
+
+          const { error: dbErr } = await sb.from('products').update({ image_url: newUrl }).eq('id', p.id);
+          if (dbErr){
+            await sb.storage.from('product-images').remove([newPath]);
+            throw dbErr;
+          }
+
+          const oldPath = p.image_url.split('/product-images/')[1];
+          if (oldPath) await sb.storage.from('product-images').remove([decodeURIComponent(oldPath)]);
+
+          savedBytes += blob.size - small.size;
+          done++;
+        } catch (e) {
+          failed++;
+        }
+      }
+
+      btn.disabled = false;
+      msg.textContent = `Done. Compressed ${done}, already small ${skipped}, failed ${failed}. Saved ${(savedBytes / 1048576).toFixed(2)} MB.`;
       loadProducts();
     }
 
