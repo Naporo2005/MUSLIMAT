@@ -368,6 +368,55 @@
   }
   #checkout-btn:disabled{ background:#aaa; cursor:not-allowed; }
   #empty-cart{ text-align:center; color:#8a7f6a; padding:40px 0; font-size:0.9rem;}
+
+  /* ---------- Announcement pop-up (only appears when the admin has written one) ---------- */
+  #ann-overlay{
+    position:fixed; inset:0;
+    background:rgba(14,46,34,0.6);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:50;
+  }
+  #ann-overlay.open{ display:flex; animation:annFade 0.25s ease both; }
+  @keyframes annFade{ from{ opacity:0; } to{ opacity:1; } }
+  #ann-box{
+    position:relative;
+    width:min(380px, 100%);
+    background:var(--ivory);
+    border-radius:16px;
+    border:1px solid var(--gold);
+    box-shadow:0 12px 40px rgba(0,0,0,0.35);
+    padding:30px 24px 24px;
+    text-align:center;
+    max-height:85vh;
+    overflow-y:auto;
+    animation:annPop 0.3s ease both;
+  }
+  @keyframes annPop{ from{ transform:translateY(14px) scale(0.97); opacity:0; } to{ transform:none; opacity:1; } }
+  #ann-box .ann-crest{ color:var(--gold); font-size:1.4rem; letter-spacing:0.2em; }
+  #ann-box h3{ font-family:'Fraunces',serif; font-weight:700; font-size:1.3rem; color:var(--deep-green); margin-top:2px; }
+  #ann-box .ann-divider{ width:60px; height:1px; background:var(--gold); opacity:0.6; margin:12px auto 14px; }
+  #ann-text{ white-space:pre-wrap; word-break:break-word; font-size:0.95rem; line-height:1.5; color:var(--charcoal); }
+  #ann-close{
+    margin-top:20px;
+    background:var(--deep-green);
+    color:var(--ivory);
+    border:none;
+    padding:11px 28px;
+    border-radius:999px;
+    font-size:0.9rem;
+    font-weight:600;
+    cursor:pointer;
+  }
+  #ann-x{
+    position:absolute; top:10px; right:12px;
+    background:none; border:none;
+    color:var(--deep-green);
+    font-size:1.1rem;
+    cursor:pointer;
+  }
 </style>
 </head>
 <body>
@@ -419,6 +468,17 @@
       <span id="cart-total">GHS 0.00</span>
     </div>
     <button id="checkout-btn" onclick="checkoutWhatsApp()">Order via WhatsApp</button>
+  </div>
+</div>
+
+<div id="ann-overlay" onclick="if(event.target===this) closeAnnouncement()">
+  <div id="ann-box" role="dialog" aria-modal="true" aria-labelledby="ann-title">
+    <button id="ann-x" onclick="closeAnnouncement()" aria-label="Close">✕</button>
+    <div class="ann-crest">۞</div>
+    <h3 id="ann-title">Announcement</h3>
+    <div class="ann-divider"></div>
+    <div id="ann-text"></div>
+    <button id="ann-close" onclick="closeAnnouncement()">Got it</button>
   </div>
 </div>
 
@@ -498,7 +558,26 @@
     renderCart();
   }
 
+  // ---- Announcement pop-up: shows only if the admin has written one ----
+  let currentAnnouncement = "";
+  async function loadAnnouncement(){
+    try{
+      const { data } = await sb.from('store_settings').select('announcement').eq('id', 1).single();
+      const text = data && data.announcement ? String(data.announcement).trim() : "";
+      if(!text) return;
+      try{ if(sessionStorage.getItem('muslimat_ann_seen') === text) return; }catch(e){}
+      currentAnnouncement = text;
+      document.getElementById('ann-text').textContent = text;
+      document.getElementById('ann-overlay').classList.add('open');
+    }catch(e){}
+  }
+  function closeAnnouncement(){
+    document.getElementById('ann-overlay').classList.remove('open');
+    try{ sessionStorage.setItem('muslimat_ann_seen', currentAnnouncement); }catch(e){}
+  }
+
   async function init(){
+    loadAnnouncement();
     document.getElementById('loading-note').style.display = 'block';
 
     const { data: products, error } = await sb.from('products').select('*').order('created_at', { ascending: false });
@@ -551,7 +630,7 @@
     grid.innerHTML = filtered.map(p => `
       <div class="card">
         <div class="card-img">
-          ${p.image_url ? `<img src="${p.image_url}" alt="${escapeHtml(p.name)}">` : 'No image'}
+          ${p.image_url ? `<img src="${p.image_url}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async">` : 'No image'}
         </div>
         <div class="card-body">
           <div class="card-name">${escapeHtml(p.name)}</div>
@@ -616,7 +695,7 @@
 
     wrap.innerHTML = cart.map(c => `
       <div class="cart-row">
-        <img src="${c.image_url || ''}" alt="${escapeHtml(c.name)}">
+        <img src="${c.image_url || ''}" alt="${escapeHtml(c.name)}" loading="lazy" decoding="async">
         <div class="cart-row-info">
           <div class="cart-row-name">${escapeHtml(c.name)}</div>
           <div class="cart-row-price">GHS ${Number(c.price).toFixed(2)}</div>
